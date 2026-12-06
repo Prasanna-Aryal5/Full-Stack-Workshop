@@ -1,0 +1,246 @@
+/* LearnHub - simple, minimal stylesheet (Weeks 1 and 2) */
+
+/* ---------- Colours in one place ---------- */
+:root {
+  --accent: #2b59c3;
+  --accent-dark: #1d3f94;
+  --accent-light: #eef3ff;
+  --text: #222;
+  --gray: #666;
+  --border: #e0e0e0;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  line-height: 1.6;
+  background: #f7f8fa;
+  color: var(--text);
+}
+
+/* ---------- Header ---------- */
+header {
+  background: var(--accent);
+  color: white;
+  text-align: center;
+  padding: 40px 20px;
+}
+
+header h1 {
+  margin: 0 0 5px;
+  font-size: 2.5rem;
+}
+
+header p {
+  margin: 0;
+}
+
+/* ---------- Navigation (FLEXBOX) ---------- */
+nav {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  background: white;
+  border-bottom: 1px solid var(--border);
+  padding: 12px;
+}
+
+nav a {
+  color: var(--text);
+  text-decoration: none;
+  padding: 6px 14px;
+  border-radius: 20px;
+}
+
+nav a:hover {
+  background: var(--accent);
+  color: white;
+}
+
+/* ---------- Page layout (GRID) ---------- */
+.container {
+  display: grid;
+  grid-template-columns: 3fr 1fr;
+  gap: 25px;
+  max-width: 1100px;
+  margin: 30px auto;
+  padding: 0 20px;
+  align-items: start;
+}
+
+/* News spans both columns (GRID SPANNING) */
+#news {
+  grid-column: 1 / -1;
+}
+
+section,
+aside {
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 25px;
+  margin-bottom: 25px;
+}
+
+h2 {
+  margin-top: 0;
+  color: var(--accent-dark);
+}
+
+h3 {
+  color: var(--accent-dark);
+}
+
+a {
+  color: var(--accent);
+}
+
+/* ---------- Course cards (FLEXBOX) ---------- */
+.cards {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  justify-content: flex-start;
+  align-items: stretch;
+  gap: 20px;
+}
+
+.cards article {
+  flex: 1 1 180px;
+  max-width: 260px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 12px;
+}
+
+.cards article:hover {
+  border-color: var(--accent);
+}
+
+.cards article h3 {
+  margin: 12px 0 5px;
+}
+
+.cards article p {
+  color: var(--gray);
+  margin: 0 0 8px;
+}
+
+/* ---------- Week 2: badges, duration, totals ---------- */
+.meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin: 10px 0 0;
+}
+
+.badge {
+  background: var(--accent-light);
+  color: var(--accent-dark);
+  font-size: 12px;
+  padding: 2px 10px;
+  border-radius: 20px;
+}
+
+.badge.level {
+  background: #fff3dc;
+  color: #8a5300;
+}
+
+.duration {
+  font-size: 12px;
+  color: var(--gray);
+}
+
+.total {
+  background: var(--accent-light);
+  padding: 10px;
+  border-radius: 6px;
+  font-weight: bold;
+}
+
+/* ---------- Images, video and audio ---------- */
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  border-radius: 6px;
+}
+
+figure {
+  margin: 20px 0 0;
+}
+
+figcaption {
+  color: var(--gray);
+  font-style: italic;
+  margin-top: 6px;
+}
+
+.media-item {
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 15px;
+  margin-top: 15px;
+}
+
+.media-item h3 {
+  margin-top: 0;
+}
+
+video {
+  width: 100%;
+  max-width: 100%;
+  border-radius: 6px;
+}
+
+audio {
+  width: 100%;
+}
+
+summary {
+  cursor: pointer;
+  color: var(--accent);
+}
+
+/* ---------- Footer ---------- */
+footer {
+  background: var(--accent-dark);
+  color: white;
+  text-align: center;
+  padding: 20px;
+}
+
+footer p {
+  margin: 0;
+}
+
+/* ---------- Tablet ---------- */
+@media (max-width: 900px) {
+  .container {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ---------- Mobile ---------- */
+@media (max-width: 600px) {
+  nav {
+    flex-direction: column;
+  }
+
+  header h1 {
+    font-size: 2rem;
+  }
+
+  .cards article {
+    max-width: none;
+  }
+}
